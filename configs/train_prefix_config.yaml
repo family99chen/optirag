@@ -1,0 +1,47 @@
+# OptiRAG Prefix Training Configuration (Method B)
+# Frozen LLM + visual prefix, minimal trainable params (~161M)
+# Hardware: Single NVIDIA RTX Pro 6000 (96GB, ~80GB available)
+
+# === Model Paths ===
+llm_path: "models/qwen3-8b"
+siglip_path: "models/siglip-so400m"
+
+# === Perceiver Resampler (smaller for prefix mode) ===
+num_latents: 4
+perceiver_layers: 4
+perceiver_heads: 16
+perceiver_ff_mult: 4
+
+# === LLM (fully frozen) ===
+llm_hidden_size: 4096
+
+# === Data ===
+train_data: "data/processed/train.jsonl"
+val_data: "data/processed/val.jsonl"
+max_text_len: 8096
+max_sections: 8
+num_hard_negatives: 2
+
+# === Training ===
+batch_size: 4
+gradient_accumulation_steps: 4
+num_epochs: 10
+learning_rate: 5.0e-4
+weight_decay: 0.01
+max_grad_norm: 1.0
+warmup_steps: 50
+
+# === Loss Weights ===
+loss_alpha: 0.5
+loss_beta: 0.3
+contrastive_temperature: 0.07
+
+# === Logging & Checkpointing ===
+log_dir: "logs_prefix"
+checkpoint_dir: "checkpoints_prefix"
+save_every_steps: 500
+eval_every_steps: 250
+
+# === Misc ===
+seed: 42
+num_workers: 4

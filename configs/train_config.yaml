@@ -1,0 +1,57 @@
+# OptiRAG Training Configuration
+# Hardware: Single NVIDIA RTX Pro 6000 (96GB, ~80GB available)
+
+# === Model Paths ===
+llm_path: "models/qwen3-8b"
+siglip_path: "models/siglip-so400m"
+
+# === Perceiver Resampler ===
+num_latents: 64
+perceiver_layers: 6
+perceiver_heads: 16
+perceiver_ff_mult: 4
+
+# === LLM / LoRA ===
+llm_hidden_size: 4096
+load_in_4bit: false      # bf16 full precision, 80GB VRAM is sufficient
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+gradient_checkpointing: true
+
+# === Gated Cross-Attention ===
+xattn_heads: 32
+xattn_head_dim: 128
+xattn_ff_mult: 4
+xattn_every_n_layers: 4
+
+# === Data ===
+train_data: "data/processed/train.jsonl"
+val_data: "data/processed/val.jsonl"
+max_text_len: 8096
+max_sections: 8
+num_hard_negatives: 2
+
+# === Training ===
+batch_size: 8
+gradient_accumulation_steps: 4
+num_epochs: 10
+learning_rate: 2.0e-4
+weight_decay: 0.01
+max_grad_norm: 1.0
+warmup_steps: 100
+
+# === Loss Weights ===
+loss_alpha: 0.5          # weight for L_align
+loss_beta: 0.3           # weight for L_contrast
+contrastive_temperature: 0.07
+
+# === Logging & Checkpointing ===
+log_dir: "logs"
+checkpoint_dir: "checkpoints"
+save_every_steps: 500
+eval_every_steps: 250
+
+# === Misc ===
+seed: 42
+num_workers: 4

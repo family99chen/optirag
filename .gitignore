@@ -1,0 +1,24 @@
+# Model weights
+models/
+
+# Logs
+logs/
+logs_*/
+
+# Checkpoints
+checkpoints/
+checkpoints_*/
+
+# Data (raw downloads and rendered images)
+data/raw/
+data/rendered_images/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
